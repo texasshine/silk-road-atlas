@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang=en><head><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Silk Road Atlas</title><meta name="theme-color" content="#091a20"><meta name=description content="Follow 15 commodities across eight networks of ancient and medieval trade. Explore 65 caravan cities, ports and regions on an interactive globe.">
+<link rel="canonical" href="https://texasshine.github.io/silk-road-atlas/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Silk Road Atlas">
+<meta property="og:url" content="https://texasshine.github.io/silk-road-atlas/">
+<meta property="og:title" content="Silk Road Atlas">
+<meta property="og:description" content="Trace silk, pepper and gold across 65 places on an interactive globe from 200 BCE to 1600 CE.">
+<meta property="og:image" content="https://texasshine.github.io/silk-road-atlas/silk-road-preview.jpg">
+<meta property="og:image:secure_url" content="https://texasshine.github.io/silk-road-atlas/silk-road-preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="Silk Road Atlas. A caravan crossing the desert toward a walled city at sunset.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Silk Road Atlas">
+<meta name="twitter:description" content="Explore the trade routes that moved 15 goods between Asia, Africa and Europe.">
+<meta name="twitter:image" content="https://texasshine.github.io/silk-road-atlas/silk-road-preview.jpg">
+<meta name="twitter:image:alt" content="Silk Road Atlas. A camel caravan approaching a city beneath the mountains.">
+<meta name="apple-mobile-web-app-title" content="Silk Road Atlas">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="apple-touch-icon" href="touch-icon.png">
+<link rel=stylesheet href="style.css"><link rel=icon href="rose.svg"></head>
+<body>
+<header><button class=brand onclick="home()"><img src=rose.svg alt="">Silk Road Atlas</button>
+<nav><button onclick="home()" id=globe class=current><i data-lucide=globe-2></i>Globe</button><button onclick="catalog('Routes')"><i data-lucide=route></i>Routes</button><button onclick="catalog('Goods')"><i data-lucide=package-open></i>Goods</button><button onclick="catalog('Places')"><i data-lucide=map-pin></i>Places</button></nav>
+<div class=flex><button class=search onclick="catalog('Search')" aria-label="Search atlas"><i data-lucide=search></i><span>Search atlas</span><kbd>/</kbd></button><button onclick="copyView()" id=copy title="Copy link to this selection"><i data-lucide=link></i></button><button aria-label="Atlas guide" onclick="guide()"><i data-lucide=circle-help></i></button></div></header>
+<main><canvas id=sky></canvas><canvas id=world tabindex=0 aria-label="Trade routes globe. Drag or use arrow keys to rotate. Select places from the Places index."></canvas>
+<canvas id=sparks aria-hidden=true></canvas><div id=readout></div><aside id=tools><button onclick="expandMap()" id=expand title="Expand globe" aria-label="Expand globe"><i data-lucide=maximize-2></i></button><button onclick="zoom(1.32)" title="Zoom in"><i data-lucide=plus></i></button><button onclick="zoom(1/1.32)" title="Zoom out"><i data-lucide=minus></i></button><button onclick="resetView()" title="Recenter globe"><i data-lucide=locate-fixed></i></button><button id=spin onclick="rotate()" title="Rotate globe"><i data-lucide=orbit></i></button><button onclick="preferences()" title="Map options"><i data-lucide=sliders-horizontal></i></button></aside>
+<div id=error hidden>Unable to load the terrain. <button onclick="location.reload()">Retry</button></div><article id=card></article><button id=layers onclick="layerMenu()"></button><div id=hint>Drag to rotate &nbsp; · &nbsp; Scroll to zoom &nbsp; · &nbsp; Select a route or place</div><div id=tip></div>
+</main>
+<footer><div id=period></div><div id=track></div></footer>
+<dialog id=modal><button aria-label="Close" class=close onclick="modal.close()"><i data-lucide=x></i></button><section id=sheet></section></dialog>
+<script src=d3.js></script><script src=icons.js></script><script src=atlas.js></script><script src=app.js></script><script src=terrain.js></script>
+</body></html>
